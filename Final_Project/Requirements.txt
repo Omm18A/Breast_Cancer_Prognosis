@@ -4,6 +4,7 @@ Breast Cancer Molecular Subtype Classification & Exploratory Survival Analysis
 ==========================================
 
 Algorithm / technique	                  Required package
+----------------------                 -------------------
 Random Forest	                            scikit-learn
 Logistic Regression	                      scikit-learn
 Gaussian Naive Bayes	                    scikit-learn
