@@ -1,0 +1,21 @@
+## Requirements
+# Data Processing
+pandas
+numpy
+
+# Data Visualization
+matplotlib
+
+# Machine Learning and Feature Selection
+scikit-learn
+xgboost
+lightgbm
+
+# Model Explainability
+shap
+
+# Survival Analysis
+lifelines
+
+# Excel File Support
+openpyxl
