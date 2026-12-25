@@ -15,8 +15,8 @@ Mutual Information	                      scikit-learn
 ANOVA F-statistics	                      scikit-learn
 Recursive Feature Elimination	          scikit-learn
 Permutation Importance	                  scikit-learn
-XGBoost	                                   xgboost
-LightGBM	                                 lightgbm
-SHAP	                                     shap
-Cox Proportional Hazards	                lifelines
-Kaplan–Meier	                            lifelines
+XGBoost	                                  xgboost
+LightGBM	                              lightgbm
+SHAP	                                  shap
+Cox Proportional Hazards	              lifelines
+Kaplan–Meier	                          lifelines
