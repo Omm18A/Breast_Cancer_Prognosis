@@ -1,21 +1,27 @@
-## Requirements
-# Data Processing
-pandas
-numpy
 
-# Data Visualization
-matplotlib
+==========================================
+Breast Cancer Molecular Subtype Classification & Exploratory Survival Analysis
+==========================================
 
-# Machine Learning and Feature Selection
-scikit-learn
-xgboost
-lightgbm
+Data Processing & Numerical Computation
+  pandas
+  numpy
 
-# Model Explainability
-shap
+Data Visualization
+  matplotlib
 
-# Survival Analysis
-lifelines
+Machine Learning & Feature Selection
+  scikit-learn
 
-# Excel File Support
-openpyxl
+Gradient Boosting Algorithms
+  xgboost
+  lightgbm
+
+Model Explainability
+  shap
+
+Survival Analysis
+  lifelines
+
+Excel File Handling
+  openpyxl
