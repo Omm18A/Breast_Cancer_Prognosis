@@ -3,25 +3,19 @@
 Breast Cancer Molecular Subtype Classification & Exploratory Survival Analysis
 ==========================================
 
-Data Processing & Numerical Computation
-  pandas
-  numpy
-
-Data Visualization
-  matplotlib
-
-Machine Learning & Feature Selection
-  scikit-learn
-
-Gradient Boosting Algorithms
-  xgboost
-  lightgbm
-
-Model Explainability
-  shap
-
-Survival Analysis
-  lifelines
-
-Excel File Handling
-  openpyxl
+Algorithm / technique	                  Required package
+Random Forest	                            scikit-learn
+Logistic Regression	                      scikit-learn
+Gaussian Naive Bayes	                    scikit-learn
+RBF-SVM	                                  scikit-learn
+LASSO	                                    scikit-learn
+Elastic Net	                              scikit-learn
+Mutual Information	                      scikit-learn
+ANOVA F-statistics	                      scikit-learn
+Recursive Feature Elimination	            scikit-learn
+Permutation Importance	                  scikit-learn
+XGBoost	                                   xgboost
+LightGBM	                                 lightgbm
+SHAP	                                     shap
+Cox Proportional Hazards	                lifelines
+Kaplan–Meier	                            lifelines
