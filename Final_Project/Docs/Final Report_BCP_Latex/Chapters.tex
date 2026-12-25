@@ -1,0 +1,825 @@
+\documentclass[12pt,a4paper]{report}
+
+% -------------------- PACKAGES --------------------
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{amsmath,amssymb}
+\usepackage{setspace}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{fancyhdr}
+\usepackage{ragged2e}
+\usepackage{microtype}
+\usepackage{titlesec}
+\usepackage{listings}
+
+% -------------------- CENTER ALL HEADINGS --------------------
+
+% Chapter headings: centered, without changing chapter numbering
+\titleformat{\chapter}[display]
+{\normalfont\huge\bfseries\centering}
+{\chaptertitlename\ \thechapter}
+{15pt}
+{\Huge}
+
+% Section headings (1.1, 1.2, 1.3): left aligned
+\titleformat{\section}
+{\normalfont\Large\bfseries\raggedright}
+{\thesection}
+{1em}
+{}
+
+% Subsection headings (1.1.1, 1.1.2): left aligned
+\titleformat{\subsection}
+{\normalfont\large\bfseries\raggedright}
+{\thesubsection}
+{1em}
+{}
+
+% Sub-subsection headings: left aligned
+\titleformat{\subsubsection}
+{\normalfont\normalsize\bfseries\raggedright}
+{\thesubsubsection}
+{1em}
+{}
+
+% Spacing around headings
+\titlespacing*{\chapter}{0pt}{0pt}{25pt}
+\titlespacing*{\section}{0pt}{3.5ex plus 1ex minus .2ex}{2ex}
+\titlespacing*{\subsection}{0pt}{3ex plus 1ex minus .2ex}{1.5ex}
+\titlespacing*{\subsubsection}{0pt}{2.5ex plus 1ex minus .2ex}{1ex}
+
+\graphicspath{{figures/}}
+\onehalfspacing
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{4pt}
+\renewcommand{\arraystretch}{1.2}
+\captionsetup{font=small,labelfont=bf}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+\newcommand{\projecttitle}{Consensus-Based Gene Selection for Breast Cancer Molecular Subtype Classification and Exploratory Survival Analysis}
+\newcommand{\fig}[4][0.82\textwidth]{%
+\begin{figure}[H]\centering\includegraphics[width=#1]{#2}\caption{#3}\label{#4}\end{figure}}
+
+\begin{document}
+
+\newpage
+\pagenumbering{roman}
+\tableofcontents
+
+\newpage
+\addcontentsline{toc}{chapter}{LIST OF FIGURES}
+\listoffigures
+
+\newpage
+\addcontentsline{toc}{chapter}{LIST OF TABLES}
+\listoftables
+
+
+\newpage
+\pagenumbering{arabic} 
+
+% =========================================================
+% CHAPTER 1: INTRODUCTION
+% =========================================================
+
+\chapter{INTRODUCTION}
+
+\section{Introduction}
+
+Breast cancer is one of the most common forms of cancer worldwide and remains a major concern in medical research. It is a biologically heterogeneous disease consisting of several molecular subtypes that differ in their gene expression patterns, biological characteristics and clinical outcomes. These molecular subtypes include Basal, HER2-enriched, Luminal A, Luminal B, Normal-like and Claudin-low. Understanding these variations is important for studying disease characteristics and patient outcomes.
+
+With the advancement of Artificial Intelligence, Machine Learning and Bioinformatics, computational techniques have become valuable tools for analyzing large-scale genomic datasets. Gene expression profiles contain important information about the molecular characteristics of breast cancer and can be used to identify patterns associated with different molecular subtypes. Machine learning algorithms can analyze these high-dimensional datasets and identify important features that contribute to subtype classification.
+
+The present project, entitled ``Consensus-Based Gene Selection for Breast Cancer Molecular Subtype Classification and Exploratory Survival Analysis'', focuses on identifying important gene-related features using multiple feature selection techniques and developing machine learning models for molecular subtype classification. It also incorporates exploratory survival analysis to investigate whether the selected genes provide additional information about patient survival when combined with clinical variables.
+
+The study uses the METABRIC-derived dataset containing 1,904 patient records and 490 candidate gene-related features. Ten different feature importance and selection techniques are combined through a consensus-based ranking approach to identify five candidate genes: EGFR, CDK1, GATA3, ERBB2 and ERBB3. These genes are further investigated through classification experiments and exploratory survival analysis.
+
+\section{Problem Statement}
+
+Breast cancer patients may exhibit different molecular characteristics and survival outcomes even when they share similar clinical characteristics. Clinical information such as patient age, tumour size and cancer stage provides useful information for understanding disease progression. However, clinical variables alone may not fully capture the biological differences present within tumour cells.
+
+Gene expression patterns provide additional molecular information that may help distinguish breast cancer subtypes and explore variations in patient outcomes. However, identifying the most relevant genes from a large number of genomic features is challenging because many features may be redundant, correlated or less informative.
+
+Therefore, the primary problem addressed in this project is to identify consistently important gene-related features from a high-dimensional breast cancer dataset and evaluate their usefulness in molecular subtype classification.
+
+The study also investigates whether incorporating the selected genes alongside clinical variables improves the discrimination ability of a Cox proportional-hazards survival model.
+
+The major research problems include:
+
+\begin{itemize}
+    \item Identifying important gene-related features from a large genomic dataset.
+    \item Reducing feature redundancy through multiple feature selection techniques.
+    \item Developing machine learning models for seven-class breast cancer molecular subtype classification.
+    \item Evaluating the predictive performance of the complete feature set against a compact five-gene panel.
+    \item Exploring whether the selected genes provide additional information for patient survival analysis.
+\end{itemize}
+
+\section{Motivations and Objectives}
+
+The motivation behind this project is to explore how machine learning and bioinformatics techniques can contribute to the analysis of breast cancer molecular characteristics and patient outcomes.
+
+The major objectives of the study are:
+
+\begin{itemize}
+    \item To analyze the METABRIC-derived breast cancer dataset and understand its molecular subtype distribution.
+    \item To investigate multiple feature importance and selection techniques for identifying informative gene-related features.
+    \item To develop a consensus-based feature selection framework that combines ten different selection approaches.
+    \item To identify five important candidate genes, namely EGFR, CDK1, GATA3, ERBB2 and ERBB3.
+    \item To develop and evaluate machine learning models for seven-class molecular subtype classification.
+    \item To compare the performance of the complete 490-feature set with the selected five-gene panel.
+    \item To perform exploratory survival analysis using Kaplan--Meier estimation and Cox proportional-hazards modelling.
+    \item To examine whether the selected genes improve the concordance of survival prediction when added to clinical variables.
+\end{itemize}
+
+\section{Scope and Significance of the Work}
+
+The scope of this project is limited to computational analysis of breast cancer patient data using machine learning, feature selection and survival analysis techniques.
+
+The study focuses on seven molecular subtype labels: Basal, HER2-enriched, Luminal A, Luminal B, Normal-like, NC and Claudin-low. The dataset contains 1,904 patient records and 490 candidate gene-related features after excluding identifiers, clinical covariates, mutation-related columns and target or survival-related variables from the feature selection matrix.
+
+A major part of the work involves combining multiple feature importance methods to identify genes that consistently appear important across different selection approaches. The selected five-gene panel is then compared with the complete feature set to understand the relationship between dimensionality reduction and classification performance.
+
+The survival analysis further examines the contribution of the selected genes alongside clinical variables using Cox proportional-hazards modelling and Kaplan--Meier survival curves.
+
+The significance of the study lies in integrating different computational approaches into a common analytical framework. The resulting five-gene panel provides a more compact and interpretable representation of the original feature space, although its predictive performance and clinical relevance require further independent validation.
+
+The project is intended as an exploratory research study and does not establish a clinically validated diagnostic or prognostic system.
+
+\section{Organisation of the Report}
+
+This report is organised into five main chapters.
+
+Chapter 1 introduces the research problem, project motivation, objectives, scope and significance of the work.
+
+Chapter 2 presents the literature survey, discusses existing research approaches in breast cancer molecular subtype classification, feature importance analysis and survival modelling, and identifies the research gaps addressed in this study.
+
+Chapter 3 describes the materials and methods used in the project, including dataset characteristics, system architecture, preprocessing, feature selection techniques, consensus ranking, classification algorithms and survival analysis methods.
+
+Chapter 4 presents the experimental setup, parameter settings, implementation details, classification results, survival analysis outcomes and comparative evaluation of the full feature set and selected five-gene panel.
+
+Chapter 5 summarises the major findings, discusses the limitations of the study and presents possible directions for future research.
+
+
+% =========================================================
+% CHAPTER 2: REVIEW OF LITERATURE
+% =========================================================
+
+\chapter{REVIEW OF LITERATURE}
+
+\section{Literature Survey}
+
+Breast cancer research has increasingly focused on understanding the molecular heterogeneity of the disease and identifying genomic patterns associated with different tumour subtypes. Several studies have explored the application of statistical methods, machine learning algorithms and bioinformatics techniques for analysing breast cancer datasets.
+
+Curtis et al. (2012) investigated the genomic and transcriptomic architecture of approximately 2,000 breast tumours and identified novel molecular subgroups. Their work demonstrated the importance of genomic information in understanding breast cancer heterogeneity and provided a foundation for subsequent research involving molecular subtype identification [1].
+
+Breiman (2001) introduced the Random Forest algorithm, an ensemble learning technique that combines multiple decision trees to improve predictive performance. Random Forest also provides feature importance measurements based on impurity reduction, making it useful for identifying relevant variables in high-dimensional datasets [4].
+
+Tibshirani (1996) proposed Least Absolute Shrinkage and Selection Operator (LASSO), a regularization technique that performs feature selection by applying an L1 penalty to regression coefficients. This approach encourages sparse solutions by reducing less informative coefficients towards zero and has been widely applied to high-dimensional biological datasets [5].
+
+Zou and Hastie (2005) introduced Elastic Net regularization, which combines L1 and L2 penalties. Unlike LASSO, Elastic Net can handle groups of correlated variables more effectively, making it useful for genomic datasets containing highly correlated gene-related features [6].
+
+Chen and Guestrin (2016) introduced XGBoost, an efficient gradient boosting framework based on decision trees. The algorithm provides strong predictive capabilities and feature importance measures, including gain-based importance, which evaluates the contribution of features to improvements in the model's objective function [2].
+
+Lundberg and Lee (2017) introduced SHAP (SHapley Additive exPlanations), a unified framework for interpreting machine learning predictions. SHAP values explain the contribution of individual features to model predictions and provide a way to evaluate feature importance at both local and global levels [3].
+
+Cover and Thomas (1991) discussed information theory concepts, including mutual information, which measures the statistical dependence between variables. Mutual information can identify relationships between gene-related features and molecular subtype labels, including certain nonlinear associations [7].
+
+Kaplan and Meier (1958) introduced the Kaplan--Meier estimator, a non-parametric method for estimating survival probabilities over time. It is commonly used to examine differences in survival patterns between groups of patients [8].
+
+Cox (1972) introduced the proportional-hazards regression model, which evaluates the relationship between explanatory variables and the hazard of an event. This approach allows clinical and genomic variables to be investigated together in survival analysis [9].
+
+Harrell et al. (1996) discussed the development and evaluation of multivariable prognostic models, highlighting the importance of model validation, predictive performance assessment and methods for reducing prediction errors [10].
+
+Molnar (2022) presented techniques for interpreting machine learning models and understanding feature contributions. Interpretability is particularly important when applying predictive models to complex datasets, including biomedical and genomic data [11].
+
+These studies provide the theoretical foundation for the present work, which combines multiple feature selection approaches, machine learning classification and survival analysis to investigate breast cancer molecular characteristics.
+
+\section{Research Gaps and Problem Identification}
+
+The literature demonstrates that several machine learning and statistical techniques are available for genomic feature analysis, molecular subtype classification and survival prediction. However, certain challenges remain when these approaches are applied to high-dimensional breast cancer datasets.
+
+\begin{itemize}
+
+    \item \textbf{High-dimensional genomic data:} Breast cancer datasets contain a large number of gene-related features, many of which may be correlated or redundant. Identifying a compact set of informative features remains challenging.
+
+    \item \textbf{Dependence on individual selection methods:} A single feature importance technique may favour a particular model or statistical assumption. Different methods may produce different rankings of the same features.
+
+    \item \textbf{Feature selection consistency:} Combining multiple feature importance approaches can provide a broader assessment of feature relevance and help identify features that repeatedly appear important across different methods.
+
+    \item \textbf{Molecular subtype imbalance:} Breast cancer molecular subtype datasets may contain unequal numbers of patient records across classes. Rare classes can lead to unstable classification performance and unreliable class-specific evaluation.
+
+    \item \textbf{Reduced feature set performance:} A compact feature panel may improve interpretability and reduce dimensionality, but it may not preserve all the predictive information contained in the complete feature set.
+
+    \item \textbf{Integration of genomic and clinical information:} It is important to investigate whether selected genomic features provide additional information beyond existing clinical variables in survival modelling.
+
+    \item \textbf{Model validation and generalisation:} Feature selection leakage, limited independent evaluation and the absence of external validation can affect the reliability and generalisability of reported results.
+
+\end{itemize}
+
+Based on these gaps, the present study adopts a consensus-based feature selection approach using ten complementary methods to identify five candidate genes from 490 gene-related features. The selected genes are evaluated through molecular subtype classification and exploratory survival analysis.
+
+The study also recognises the need for nested validation, an untouched test set and external dataset evaluation before the selected genes can be considered reliable predictive or prognostic markers.
+
+
+% =========================================================
+% CHAPTER 3: MATERIALS AND METHODS
+% =========================================================
+
+
+\chapter{MATERIALS AND METHODS}
+
+\section{Dataset Description}
+
+The study uses a METABRIC-derived dataset containing 1,904 patient records and 693 original columns. After excluding identifiers, target variables, survival outcomes, clinical covariates and mutation-related columns according to the notebook workflow, 490 candidate gene-related features remain for feature ranking. The survival analysis retains 1,903 records.
+
+\begin{table}[H]
+\centering
+\caption{Dataset overview as reported by the notebook.}
+\label{tab:dataset}
+\begin{tabular}{lr}
+\toprule
+\textbf{Quantity} & \textbf{Value} \\
+\midrule
+Patient records & 1,904 \\
+Original columns & 693 \\
+Candidate features used for ranking & 490 \\
+Clinical variables considered in survival analysis & 21 \\
+Training records (80\%) & 1,523 \\
+Held-out test records (20\%) & 381 \\
+Observed subtype classes & 7 \\
+Records retained for survival analysis & 1,903 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The target variable is the combined PAM50 and claudin-low subtype label. Seven observed classes are present: LumA, LumB, Her2, claudin-low, Basal, Normal and NC.
+
+\begin{table}[H]
+\centering
+\caption{Observed subtype class distribution.}
+\label{tab:subtype}
+\begin{tabular}{lrr}
+\toprule
+\textbf{Subtype} & \textbf{Patients} & \textbf{Percentage} \\
+\midrule
+LumA & 679 & 35.66\% \\
+LumB & 461 & 24.21\% \\
+Her2 & 220 & 11.55\% \\
+claudin-low & 199 & 10.45\% \\
+Basal & 199 & 10.45\% \\
+Normal & 140 & 7.35\% \\
+NC & 6 & 0.32\% \\
+\midrule
+Total & 1,904 & 100\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\fig{fig01_subtype_distribution.png}{Subtype distribution in the analyzed cohort. The NC category contains only six observations, which makes reliable class-specific generalization estimates difficult.}{fig:subtype}
+
+A stratified 80:20 train/test split is used with random state 42, producing 1,523 training records and 381 test records. Median imputation is fitted on the training matrix and applied to both partitions. Standard scaling is fitted on the imputed training matrix for methods that require standardized values. Tree-based models use the imputed, unscaled matrix.
+
+\section{System Architecture}
+The workflow begins with dataset loading and preprocessing, followed by a stratified train/test split. Ten complementary feature-selection methods generate importance scores. The scores are normalized and combined to form a consensus ranking. The selected five-gene panel is then examined through subtype classification and exploratory survival analysis.
+
+\fig[0.9\textwidth]{fig02_study_workflow.png}{Workflow of the study, from dataset preparation through consensus ranking to classification and survival analysis.}{fig:workflow}
+
+\section{Methodology}
+
+The methodology consists of data preprocessing, feature importance estimation, consensus-based gene selection, machine learning classification and survival analysis.
+
+\textbf{1. Data Preprocessing}
+
+The dataset is first examined to identify relevant columns and the molecular subtype target. The 490 candidate features are separated from identifiers, clinical variables, mutation-related columns and survival information.
+
+A stratified 80:20 train-test split is performed using random state 42. Missing values are handled through median imputation, where the median is calculated using the training data and applied to both training and testing subsets.
+
+Standard scaling is applied to the imputed training data for methods that require normalized feature values, including coefficient-based methods and Recursive Feature Elimination. Tree-based models use the imputed but unscaled feature matrix.
+
+\textbf{2. Feature Importance Analysis}
+
+Ten complementary feature importance and selection techniques are used to evaluate the relevance of the 490 candidate features.
+
+\begin{itemize}
+
+    \item \textbf{Random Forest Importance:} Evaluates feature relevance based on the reduction in impurity across decision trees.
+
+    \item \textbf{XGBoost Importance:} Determines feature relevance using importance scores obtained from the trained gradient boosting model.
+
+    \item \textbf{XGBoost Gain:} Measures the improvement in the model objective resulting from splits involving a particular feature.
+
+    \item \textbf{Permutation Importance:} Evaluates feature relevance by measuring the reduction in predictive performance after randomly permuting feature values.
+
+    \item \textbf{SHAP:} Uses Shapley values to estimate the contribution of individual features to model predictions.
+
+    \item \textbf{LASSO:} Applies L1 regularization to reduce less informative coefficients and identify important features.
+
+    \item \textbf{Elastic Net:} Combines L1 and L2 regularization to identify relevant features while accounting for correlated variables.
+
+    \item \textbf{Mutual Information:} Measures the statistical dependence between individual features and molecular subtype labels.
+
+    \item \textbf{ANOVA F-statistics:} Evaluates differences between class-wise feature distributions using between-class and within-class variation.
+
+    \item \textbf{Recursive Feature Elimination (RFE):} Iteratively removes less important features using an estimator until the desired number of features is obtained.
+
+\end{itemize}
+
+\textbf{3. Min-Max Normalization}
+
+Since the ten feature selection techniques produce scores on different numerical scales, min-max normalization is applied to make their score ranges comparable.
+
+The normalized score for feature $j$ using method $m$ is calculated as:
+
+\[
+\widetilde{s}_{jm} =
+\frac{s_{jm}-\min(s_m)}
+{\max(s_m)-\min(s_m)}
+\]
+
+This transforms non-constant scores into the range of 0 to 1.
+
+\textbf{4. Consensus Score Calculation}
+
+After normalization, the arithmetic consensus score is calculated by averaging the normalized scores obtained from all ten methods.
+
+\[
+C_j = \frac{1}{10}\sum_{m=1}^{10}\widetilde{s}_{jm}
+\]
+
+A selection frequency is also calculated by counting how many times each feature appears among the top 50 features selected by the individual methods.
+
+\[
+F_j = \sum_{m=1}^{10} I(j \in Top50_m)
+\]
+
+The final ranking prioritizes features with higher selection frequency. The consensus score is used to resolve ties between features with similar selection frequency.
+
+\textbf{5. Selection of Candidate Genes}
+
+Based on the consensus-based ranking procedure, five candidate genes are selected for further investigation:
+
+\begin{itemize}
+    \item EGFR
+    \item CDK1
+    \item GATA3
+    \item ERBB2
+    \item ERBB3
+\end{itemize}
+
+These genes are subsequently used for reduced-feature classification experiments and exploratory survival analysis.
+
+\textbf{6. Molecular Subtype Classification}
+
+Machine learning models are applied to predict the seven molecular subtype classes. The primary classification experiment uses XGBoost with the complete 490-feature set.
+
+A separate comparative experiment evaluates RBF-SVM, LightGBM and Gaussian Naive Bayes using both the full feature set and the selected five-gene panel.
+
+The performance of these models is assessed using accuracy, precision, recall and macro-F1 score.
+
+\textbf{7. Survival Analysis}
+
+Survival analysis is conducted to investigate whether the selected five genes provide additional information beyond clinical variables.
+
+The Cox proportional-hazards model is applied in two settings:
+
+\begin{itemize}
+    \item Clinical covariates only.
+    \item Clinical covariates combined with the five selected genes.
+\end{itemize}
+
+The concordance index is used to compare the discrimination ability of the two models.
+
+Additionally, Kaplan--Meier survival curves are generated for high- and low-expression groups of the five selected genes. The groups are defined using the median gene expression value.
+
+\section{Tools, Technologies and Frameworks Used}
+
+The project uses computational and statistical techniques for analysing genomic data, developing classification models and performing survival analysis.
+
+The major tools, technologies and methodological frameworks include:
+
+\begin{itemize}
+
+    \item \textbf{Python:} Programming language used for data processing, feature selection, model development and evaluation.
+
+    \item \textbf{Jupyter Notebook:} Notebook-based environment used to organise and execute the data analysis and experimental workflow.
+
+    \item \textbf{METABRIC Dataset:} Breast cancer dataset used for genomic feature analysis, subtype classification and survival modelling.
+
+    \item \textbf{Random Forest:} Ensemble learning algorithm used for feature importance estimation.
+
+    \item \textbf{XGBoost:} Gradient boosting framework used for feature importance analysis and multiclass classification.
+
+    \item \textbf{SHAP:} Model interpretation framework used to estimate feature contributions to predictions.
+
+    \item \textbf{LASSO and Elastic Net:} Regularization techniques used for coefficient-based feature selection.
+
+    \item \textbf{Mutual Information and ANOVA:} Statistical techniques used to evaluate relationships between features and subtype labels.
+
+    \item \textbf{RBF-SVM and LightGBM:} Machine learning algorithms used for comparative classification experiments.
+
+    \item \textbf{Gaussian Naive Bayes:} Probabilistic classification algorithm used in the full-feature and reduced-feature comparisons.
+
+    \item \textbf{Kaplan--Meier Estimator:} Statistical method used for descriptive survival curve analysis.
+
+    \item \textbf{Cox Proportional-Hazards Model:} Regression framework used to investigate the relationship between clinical and genomic variables and survival outcomes.
+
+\end{itemize}
+
+\section{Performance Metrics}
+
+The performance of the classification models is evaluated using accuracy, precision, recall and F1-score. These metrics provide different perspectives on the predictive capability of the models.
+
+\textbf{1. Accuracy}
+
+Accuracy measures the proportion of correctly classified observations among all observations.
+
+\[
+Accuracy = \frac{TP+TN}{TP+TN+FP+FN}
+\]
+
+\textbf{2. Precision}
+
+Precision measures the proportion of correctly predicted positive observations among all observations predicted as positive.
+
+\[
+Precision = \frac{TP}{TP+FP}
+\]
+
+\textbf{3. Recall}
+
+Recall measures the proportion of actual positive observations correctly identified by the model.
+
+\[
+Recall = \frac{TP}{TP+FN}
+\]
+
+\textbf{4. F1-Score}
+
+The F1-score represents the harmonic mean of precision and recall.
+
+\[
+F1 = 2 \times
+\frac{Precision \times Recall}
+{Precision + Recall}
+\]
+
+\textbf{5. Macro-F1 Score}
+
+Macro-F1 calculates the average F1-score across all classes by assigning equal importance to each class.
+
+\[
+F1_{macro} = \frac{1}{K}
+\sum_{k=1}^{K}F1_k
+\]
+
+This metric is particularly important for the present study because the seven molecular subtype classes have unequal sample sizes.
+
+\textbf{6. Concordance Index}
+
+The concordance index evaluates the ability of a survival model to correctly rank patients according to their predicted risk and observed survival times.
+
+A value close to 0.5 indicates discrimination close to chance, while higher values indicate better discrimination.
+
+The C-index is used to compare the clinical-only Cox model with the clinical-plus-five-gene Cox model.
+
+
+% =========================================================
+% CHAPTER 4: EXPERIMENTATION AND RESULTS
+% =========================================================
+
+\chapter{EXPERIMENTATION AND RESULTS}
+
+\section{Experimental Setup}
+
+The experiments are conducted using the METABRIC-derived breast cancer dataset containing 1,904 patient records and 490 candidate gene-related features.
+
+The dataset is divided into training and testing subsets using stratified sampling with an 80:20 ratio and random state 42. This produces 1,523 training records and 381 testing records.
+
+Median imputation is performed using statistics obtained from the training data. Standard scaling is applied to the features used by coefficient-based methods and Recursive Feature Elimination, while tree-based models use the imputed unscaled data.
+
+The experimental workflow consists of two major components.
+
+\textbf{Molecular Subtype Classification:}
+
+The primary experiment uses XGBoost to classify the seven breast cancer molecular subtypes using all 490 candidate features. A separate comparative experiment evaluates RBF-SVM, LightGBM and Gaussian Naive Bayes using both the complete feature set and the selected five-gene panel.
+
+\textbf{Survival Analysis:}
+
+The survival experiment compares two Cox proportional-hazards models: one using clinical covariates alone and another using clinical covariates combined with the five selected genes. Kaplan--Meier curves are also generated to examine high- and low-expression groups for each selected gene.
+
+\section{Parameter Settings}
+
+Different parameter configurations are used for the feature selection techniques, classification algorithms and survival analysis models.
+
+The major parameter settings reported in the study are:
+
+\textbf{1. Random Forest}
+
+\begin{itemize}
+    \item Number of estimators: 500.
+    \item Random state: 42.
+    \item Class weight: Balanced.
+\end{itemize}
+
+\textbf{2. XGBoost}
+
+\begin{itemize}
+    \item Number of boosting estimators: 300.
+    \item Maximum tree depth: 5.
+    \item Learning rate: 0.05.
+    \item Subsample: 0.8.
+    \item Column subsampling: 0.8.
+    \item Objective: multi:softprob.
+    \item Evaluation metric: mlogloss.
+\end{itemize}
+
+\textbf{3. Permutation Importance}
+
+\begin{itemize}
+    \item Scoring metric: Macro-F1.
+    \item Number of repeats: 10.
+    \item Random state: 42.
+\end{itemize}
+
+\textbf{4. LASSO}
+
+\begin{itemize}
+    \item Regularization parameter: C = 0.1.
+    \item Solver: saga.
+    \item Maximum iterations: 3000.
+\end{itemize}
+
+\textbf{5. Elastic Net}
+
+\begin{itemize}
+    \item Regularization parameter: C = 0.1.
+    \item L1 ratio: 0.5.
+    \item Solver: saga.
+\end{itemize}
+
+\textbf{6. Recursive Feature Elimination}
+
+\begin{itemize}
+    \item Estimator: Logistic Regression.
+    \item Penalty: L2.
+    \item Initial candidate features: Top 100 XGBoost features.
+    \item Selected features: 20.
+\end{itemize}
+
+\textbf{7. Cox Proportional-Hazards Model}
+
+\begin{itemize}
+    \item Regularization: L2 penalization.
+    \item Penalizer value: 0.1.
+    \item Baseline clinical covariates: 21.
+    \item Additional genomic features: Five selected genes.
+\end{itemize}
+
+\section{Implementation Details}
+
+The implementation begins with loading and examining the METABRIC-derived dataset. The relevant patient records and gene-related features are identified, and the molecular subtype column is selected as the classification target.
+
+After removing irrelevant columns, 490 candidate features are retained. The data is divided into training and testing subsets, and missing values are handled through median imputation. Standardization is applied wherever required by the individual feature selection methods.
+
+Next, ten different feature importance and selection procedures are executed to obtain feature-specific importance scores. Since these methods produce scores on different scales, min-max normalization is applied before calculating the arithmetic consensus score.
+
+The top-50 recurrence count is calculated for each feature across the ten selection methods. Features are ranked according to their recurrence frequency, with the consensus score used as a secondary ranking criterion. The final five selected genes are EGFR, CDK1, GATA3, ERBB2 and ERBB3.
+
+For classification, the primary XGBoost model is trained using all 490 features. The predicted molecular subtype labels are compared with the actual labels to calculate classification performance.
+
+A separate model comparison is also performed using RBF-SVM, LightGBM and Gaussian Naive Bayes. Each model is evaluated using the full feature set and the reduced five-gene panel.
+
+For survival analysis, overall survival duration and event indicators are used to construct Cox proportional-hazards models. The first model contains clinical covariates, while the second incorporates the five selected genes in addition to the clinical variables. Kaplan--Meier curves are generated by dividing each selected gene into high- and low-expression groups using the cohort median.
+
+\section{Results and Outputs}
+\subsection{Consensus-Selected Genes}
+The final five-gene panel consists of EGFR, CDK1, GATA3, ERBB2 and ERBB3. The saved consensus scores are shown in Table~\ref{tab:genes}. The final order prioritizes selection frequency before consensus score. EGFR and CDK1 were selected by all ten methods, while GATA3 was selected by nine methods.
+
+\begin{table}[H]\centering
+\caption{Five candidate genes and their reported consensus scores.}\label{tab:genes}
+\small
+\begin{tabularx}{\textwidth}{c l c X}\toprule
+\textbf{Rank} & \textbf{Gene} & \textbf{Consensus score} & \textbf{Interpretation}\\\midrule
+1 & EGFR & 0.809863 & Highest reported consensus score; selected by all ten methods.\\
+2 & CDK1 & 0.567962 & Selected by all ten methods; strong cross-method recurrence.\\
+3 & GATA3 & 0.665170 & High consensus score; selected by nine methods.\\
+4 & ERBB2 & 0.502867 & Member of the final five-gene panel.\\
+5 & ERBB3 & 0.449620 & Member of the final five-gene panel.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\fig{fig03_consensus_scores.png}{Reported consensus scores for the five selected genes. The plotted values are the saved consensus scores; final ranking additionally uses selection frequency.}{fig:consensus}
+
+The consensus score alone does not determine the final rank. Although GATA3 has a higher score than CDK1, CDK1 ranks above it because it appears in the top 50 of all ten methods, whereas GATA3 appears in nine. Exact selection frequencies for ERBB2 and ERBB3 are not inferred where the saved output does not provide an unambiguous count.
+
+\subsection{Exploratory Survival Analysis}
+The clinical-only Cox model reports a C-index of 0.6834. Adding the five selected genes yields 0.6855, an absolute increase of approximately 0.0021.
+
+\begin{table}[H]\centering
+\caption{Apparent in-sample Cox concordance values.}\label{tab:cox}
+\begin{tabular}{lr}\toprule
+\textbf{Model} & \textbf{C-index}\\\midrule
+Clinical covariates only & 0.6834\\
+Clinical covariates + five genes & 0.6855\\
+Absolute difference & 0.0021\\\bottomrule
+\end{tabular}
+\end{table}
+
+\fig{fig04_cox_concordance.png}{Cox concordance comparison. Both C-index values are calculated on the observations used to fit the corresponding model; they are apparent, in-sample estimates.}{fig:cox}
+
+The increase is numerically small and cannot be considered statistically significant without uncertainty estimates and a valid comparison procedure. The reported gene coefficient p-values are EGFR: 0.565, CDK1: 0.152, GATA3: 0.454, ERBB2: 0.440 and ERBB3: 0.393. None is below the conventional 0.05 threshold. The models are fitted and evaluated on the same observations, so their concordance may be optimistic.
+
+\fig[0.72\textwidth]{fig05_km_egfr.png}{Kaplan--Meier survival curves for high- versus low-expression groups of EGFR, split at the cohort median.}{fig:km-egfr}
+\fig[0.72\textwidth]{fig06_km_cdk1.png}{Kaplan--Meier survival curves for high- versus low-expression groups of CDK1, split at the cohort median.}{fig:km-cdk1}
+\fig[0.72\textwidth]{fig07_km_gata3.png}{Kaplan--Meier survival curves for high- versus low-expression groups of GATA3, split at the cohort median.}{fig:km-gata3}
+\fig[0.72\textwidth]{fig08_km_erbb2.png}{Kaplan--Meier survival curves for high- versus low-expression groups of ERBB2, split at the cohort median.}{fig:km-erbb2}
+\fig[0.72\textwidth]{fig09_km_erbb3.png}{Kaplan--Meier survival curves for high- versus low-expression groups of ERBB3, split at the cohort median.}{fig:km-erbb3}
+
+\subsection{Subtype Classification Results}
+The primary XGBoost experiment using all 490 candidate features reports test accuracy of 0.8346 and macro-F1 of 0.6780 on 381 records. Class-wise results are summarized in Table~\ref{tab:xgb}.
+
+\begin{table}[H]\centering
+\caption{Reported XGBoost results on the held-out test split.}\label{tab:xgb}
+\small
+\begin{tabular}{lrrrr}\toprule
+\textbf{Class} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{Support}\\\midrule
+Basal & 0.88 & 0.90 & 0.89 & 40\\
+Her2 & 0.84 & 0.84 & 0.84 & 44\\
+LumA & 0.83 & 0.90 & 0.87 & 136\\
+LumB & 0.84 & 0.86 & 0.85 & 92\\
+NC & 0.00 & 0.00 & 0.00 & 1\\
+Normal & 0.67 & 0.36 & 0.47 & 28\\
+claudin-low & 0.85 & 0.82 & 0.84 & 40\\\midrule
+Accuracy & \multicolumn{2}{c}{} & 0.8346 & 381\\
+Macro-F1 & \multicolumn{2}{c}{} & 0.6780 & 381\\\bottomrule
+\end{tabular}
+\end{table}
+
+\fig{fig10_classwise_f1.png}{Class-wise F1 scores from the reported XGBoost classification report. NC has only one test observation, so its zero score is not a stable estimate of performance for that class.}{fig:xgb-f1}
+
+The difference between accuracy and macro-F1 reflects unequal class sizes and weaker performance for the Normal and NC classes. The NC test support is only one observation; therefore, its class-specific score is not a stable estimate of generalization.
+
+\subsection{Full Feature Set Versus Five-Gene Panel}
+A separate experiment compares RBF-SVM, LightGBM and Gaussian Naive Bayes using the full feature set and the five selected genes. The reported values are provided in Table~\ref{tab:comparison}.
+
+\begin{table}[H]\centering
+\caption{Reported classification comparison: full feature set versus five-gene panel.}\label{tab:comparison}
+\scriptsize
+\begin{tabular}{llrrrr}\toprule
+\textbf{Feature set} & \textbf{Model} & \textbf{Accuracy} & \textbf{Macro precision} & \textbf{Macro recall} & \textbf{Macro-F1}\\\midrule
+Full & RBF-SVM & 0.7900 & 0.6717 & 0.6845 & 0.6756\\
+Full & LightGBM & 0.8189 & 0.6855 & 0.6706 & 0.6755\\
+Full & Gaussian NB & 0.7113 & 0.5789 & 0.5969 & 0.5816\\
+Five genes & RBF-SVM & 0.6247 & 0.5577 & 0.5500 & 0.5429\\
+Five genes & LightGBM & 0.6798 & 0.5466 & 0.5550 & 0.5496\\
+Five genes & Gaussian NB & 0.6955 & 0.5802 & 0.5372 & 0.5505\\\bottomrule
+\end{tabular}
+\end{table}
+
+In the full-feature setting, LightGBM has the highest accuracy (0.8189), while RBF-SVM has the highest macro-F1 (0.6756). For the five-gene panel, Gaussian Naive Bayes has the highest accuracy (0.6955) and macro-F1 (0.5505) among the three models.
+
+\fig{fig11_accuracy_comparison.png}{Accuracy comparison for the three evaluated models using all 490 features and the selected five-gene panel.}{fig:accuracy-comparison}
+\fig{fig12_macro_f1_comparison.png}{Macro-F1 comparison for the full feature set and five-gene panel.}{fig:macro-f1-comparison}
+
+The five-gene panel reduces the number of input features from 490 to five, corresponding to a 98.98\% reduction in dimensionality:
+\[
+\text{Reduction}=\frac{490-5}{490}\times100\%=98.98\%.
+\]
+This improves compactness and interpretability, but the classification comparison indicates that the panel does not retain the performance of the full feature set in the current experiment.
+
+\section{Result Analysis and Validation}
+The consensus procedure identifies five candidate genes that recur across several feature-selection methods. The full-feature XGBoost model achieves an accuracy of 0.8346 and macro-F1 of 0.6780. The separate comparison indicates that the best full-feature macro-F1 is 0.6756, while the best five-gene macro-F1 is 0.5505. The survival concordance increases only marginally from 0.6834 to 0.6855 after adding the selected genes.
+
+A key limitation is that test-set permutation and SHAP scores contribute to the feature ranking in the supplied workflow. This creates information leakage because the test partition influences feature selection. In addition, the Cox concordance values are apparent in-sample estimates. Therefore, the reported results are exploratory and should not be interpreted as independent validation or evidence of clinical utility.
+
+
+% =========================================================
+% CHAPTER 5: CONCLUSION AND FUTURE SCOPES
+% =========================================================
+
+\chapter{CONCLUSION AND FUTURE SCOPES}
+
+\section{Summary of Findings}
+
+The project, ``Consensus-Based Gene Selection for Breast Cancer Molecular Subtype Classification and Exploratory Survival Analysis'', explores the application of machine learning, consensus-based feature selection and survival analysis to breast cancer genomic data.
+
+The study uses 1,904 METABRIC-derived patient records and 490 candidate gene-related features. Ten complementary feature importance and selection methods are combined to identify five candidate genes: EGFR, CDK1, GATA3, ERBB2 and ERBB3.
+
+The primary XGBoost classification experiment achieves an accuracy of 83.46\% and a macro-F1 score of 0.6780 using the complete feature set. A separate comparative experiment shows that the full feature set performs better in terms of macro-F1 than the selected five-gene panel.
+
+The five-gene panel reduces the dimensionality of the original feature space by 98.98\%, improving compactness and interpretability, but does not preserve the predictive performance of the full feature set.
+
+The exploratory survival analysis shows a small increase in the concordance index from 0.6834 to 0.6855 after adding the five selected genes to clinical covariates. However, the improvement is marginal and does not establish statistically significant independent prognostic effects.
+
+Overall, the study demonstrates how combining machine learning, feature selection and survival analysis can provide complementary perspectives for investigating breast cancer molecular characteristics and patient outcomes. The findings remain exploratory and require further validation before any clinical interpretation.
+
+\section{Limitations of the Work}
+
+Despite the useful findings, the study has several limitations that should be considered when interpreting the results.
+
+\begin{itemize}
+
+    \item \textbf{Dataset Limitations:} The analysis is based on the METABRIC-derived dataset, which may not fully represent the diversity of breast cancer patient populations.
+
+    \item \textbf{Class Imbalance:} The seven molecular subtype classes have unequal sample sizes. The NC class contains only six observations, making reliable class-specific performance evaluation difficult.
+
+    \item \textbf{Information Leakage:} Test-set permutation and SHAP scores contribute to feature ranking, introducing information leakage into the feature selection process.
+
+    \item \textbf{Reduced Model Performance:} The selected five-gene panel does not preserve the classification performance achieved using the complete 490-feature set.
+
+    \item \textbf{Limited Survival Improvement:} The increase in the Cox concordance index after adding the five genes is only 0.0021.
+
+    \item \textbf{Statistical Significance:} None of the selected gene coefficients in the augmented Cox model reaches the conventional p less than 0.05 significance threshold.
+
+    \item \textbf{In-Sample Survival Evaluation:} Both Cox concordance values are calculated using the same observations used for model fitting, which may result in optimistic estimates.
+
+    \item \textbf{Lack of External Validation:} The selected genes and classification models have not been independently validated using an external breast cancer dataset.
+
+\end{itemize}
+
+\section{Scope for Future Enhancements}
+
+Several improvements can be considered to strengthen the reliability, predictive performance and generalisability of the proposed study.
+
+\begin{itemize}
+
+    \item \textbf{Nested Cross-Validation:} Perform feature selection and model tuning within training folds to reduce information leakage and selection bias.
+
+    \item \textbf{Independent Testing:} Evaluate the final modelling pipeline using a genuinely untouched test dataset to obtain a more reliable estimate of predictive performance.
+
+    \item \textbf{Class Imbalance Handling:} Explore class weighting, resampling and other imbalance-handling techniques to improve recognition of underrepresented molecular subtypes.
+
+    \item \textbf{Advanced Machine Learning Models:} Investigate additional ensemble learning and deep learning approaches to improve molecular subtype classification.
+
+    \item \textbf{Improved Gene Selection:} Explore alternative consensus ranking strategies and evaluate the stability of selected genes across different training samples.
+
+    \item \textbf{Enhanced Survival Analysis:} Incorporate additional clinical and genomic variables, evaluate model assumptions and use out-of-sample survival predictions with appropriate uncertainty estimates.
+
+    \item \textbf{External Validation:} Validate the selected gene panel and classification models using independent breast cancer datasets to assess their generalisability.
+
+    \item \textbf{Further Biological Investigation:} Investigate the biological relevance of the selected genes and their potential associations with breast cancer molecular subtypes and patient outcomes.
+
+\end{itemize}
+
+These enhancements can help establish a more reliable and reproducible computational framework for breast cancer molecular subtype classification and exploratory prognosis research.
+
+
+% =========================================================
+% REFERENCES
+% =========================================================
+
+\chapter*{REFERENCES}
+\addcontentsline{toc}{chapter}{REFERENCES}
+
+\begin{enumerate}[label={[{\arabic*}]}]
+
+    \item C. Curtis et al. (2012), ``The genomic and transcriptomic architecture of 2,000 breast tumours reveals novel subgroups,'' \textit{Nature}, Vol. 486, pp. 346--352.
+
+    \item T. Chen and C. Guestrin (2016), ``XGBoost: A scalable tree boosting system,'' in \textit{Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining}, pp. 785--794.
+
+    \item S. M. Lundberg and S.-I. Lee (2017), ``A unified approach to interpreting model predictions,'' \textit{Advances in Neural Information Processing Systems}, Vol. 30.
+
+    \item L. Breiman (2001), ``Random forests,'' \textit{Machine Learning}, Vol. 45, pp. 5--32.
+
+    \item R. Tibshirani (1996), ``Regression shrinkage and selection via the lasso,'' \textit{Journal of the Royal Statistical Society: Series B}, Vol. 58, Issue 1, pp. 267--288.
+
+    \item H. Zou and T. Hastie (2005), ``Regularization and variable selection via the elastic net,'' \textit{Journal of the Royal Statistical Society: Series B}, Vol. 67, Issue 2, pp. 301--320.
+
+    \item T. M. Cover and J. A. Thomas (1991), \textit{Elements of Information Theory}, Wiley.
+
+    \item E. L. Kaplan and P. Meier (1958), ``Nonparametric estimation from incomplete observations,'' \textit{Journal of the American Statistical Association}, Vol. 53, Issue 282, pp. 457--481.
+
+    \item D. R. Cox (1972), ``Regression models and life-tables,'' \textit{Journal of the Royal Statistical Society: Series B}, Vol. 34, Issue 2, pp. 187--220.
+
+    \item F. E. Harrell Jr. et al. (1996), ``Multivariable prognostic models: issues in developing models, evaluating assumptions and adequacy, and measuring and reducing errors,'' \textit{Statistics in Medicine}, Vol. 15, pp. 361--387.
+
+    \item C. Molnar (2022), \textit{Interpretable Machine Learning}, 2nd Edition.
+
+
+
+\end{enumerate}
+
+
+
+% ---------- Appendix ----------
+\appendix
+\renewcommand{\appendixname}{Chapter}
+\include{Appendix}
+
+
+\end{document}

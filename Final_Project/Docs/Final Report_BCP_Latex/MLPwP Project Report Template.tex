@@ -1,0 +1,114 @@
+\documentclass[12pt,a4paper]{report}
+
+% Packages
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{titlesec, blindtext, color, float}
+\usepackage{hyperref}
+\usepackage{setspace}
+\usepackage{enumitem}
+\usepackage{mdframed}
+\usepackage{pdflscape}
+\usepackage{lipsum}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{makecell}
+\usepackage{longtable}
+\usepackage{pdflscape}
+\usepackage{ragged2e}
+\usepackage{listings}
+\usepackage{graphicx}
+\usepackage{float}
+
+
+
+\definecolor{CoverPageColor}{RGB}{6, 60, 55}
+
+
+\titleformat
+  {\chapter}              % command
+  [display]               % shape
+  {\centering\bfseries\Huge}        % format applied to label and title
+  {Chapter \thechapter}   % label
+  {0pt}                   % sep (zero separation)
+  {% before-code: top rule, then center immediately
+    \centering
+  }
+
+\titlespacing*{\chapter}
+{0pt}    % left
+{0pt}    % space before title
+{20pt}   % space after title
+
+\titlespacing*{\section}{0pt}{2ex}{1ex}
+\titlespacing*{\subsection}{0pt}{2ex}{1ex}
+
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{graphicx}
+
+\newcommand{\fig}[3]{
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/#1}
+\caption{#2}
+\label{#3}
+\end{figure}
+}
+
+\begin{document}
+\
+\begin{landscape}
+\include{Coverpage11}
+\end{landscape}
+
+\pagecolor{white}
+\color{black}
+
+\include{Front Matter}
+\newpage
+\chapter*{Abstract}
+
+Molecular subtype characterization is an important task in breast cancer research, while survival modeling offers a complementary view of patient outcomes. This report documents a notebook-based analysis of 1,904 METABRIC-derived patient records and 490 candidate gene-related features. Ten complementary feature-importance or selection procedures---Random Forest importance, XGBoost importance, XGBoost gain, permutation importance, SHAP, LASSO, Elastic Net, mutual information, ANOVA F-statistics, and recursive feature elimination---are combined through min--max normalization, an arithmetic consensus score, and a top-50 recurrence count. The five candidate genes are EGFR, CDK1, GATA3, ERBB2, and ERBB3.
+
+The supplied notebook reports an XGBoost seven-class accuracy of 0.8346 and macro-F1 of 0.6780 using the full feature set. In a separate comparison, the best full-feature model among RBF-SVM, LightGBM, and Gaussian Naive Bayes is RBF-SVM (accuracy 0.7900; macro-F1 0.6756), whereas the best five-gene model is Gaussian Naive Bayes (accuracy 0.6955; macro-F1 0.5505). The five-gene panel therefore improves compactness and interpretability but does not preserve full-model predictive performance in this experiment.
+
+Exploratory Cox concordance increases from 0.6834 for clinical covariates to 0.6855 after adding the five genes ($\Delta C = 0.0021$); these are apparent in-sample estimates and not independent validation. A critical methodological concern is that test-set permutation and SHAP scores contribute to feature ranking, creating information leakage. The results should be interpreted as exploratory computational evidence. Nested validation, a genuinely untouched test set, a five-gene-only XGBoost experiment, rare-class-aware metrics, and external validation are required before any clinical interpretation.
+
+
+\vspace{2cm}
+\noindent{\large\bfseries Keywords:}\hspace{0.3em}METABRIC, breast cancer, molecular subtype, gene selection, consensus ranking, XGBoost, SHAP, feature importance, Cox model, Kaplan--Meier.
+
+\newpage
+\pagenumbering{roman}
+\tableofcontents
+
+\newpage
+\addcontentsline{toc}{chapter}{LIST OF FIGURES}
+\listoffigures
+
+\newpage
+\addcontentsline{toc}{chapter}{LIST OF TABLES}
+\listoftables
+
+
+\newpage
+\pagenumbering{arabic} 
+% ---------- Section 1 ----------
+\include{Chapters}
+
+\appendix
+
+\renewcommand{\chaptername}{Appendix}
+\renewcommand{\thechapter}{\Alph{chapter}}
+
+\renewcommand{\thesection}{\thechapter.\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\include{Appendix}
+
+
+
+
+
+\end{document}
